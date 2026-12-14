@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17251f">
+    <meta name="description" content="Chronomatryca — chwila, liczby i pytanie jako punkt wyjścia do refleksji.">
+    <title>Chronomatryca — chwila na refleksję</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Chronomatryca — strona główna">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Chronomatryca <span class="brand-light">24/7</span></span>
+      </a>
+      <div id="serviceStatus" class="service-status" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span>Sprawdzam połączenie…</span>
+      </div>
+      <button id="installButton" class="install-button" type="button">Zainstaluj</button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">CHWILA · LICZBY · REFLEKSJA</p>
+        <h1>Zatrzymaj się<br><em>na moment.</em></h1>
+        <p class="intro-copy">
+          Wybierz godzinę, dodaj pytanie i potraktuj krótką interpretację jako
+          inspirację do własnych przemyśleń.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Analiza chwili">
+        <form id="reflectionForm" class="panel">
+          <div class="section-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2>Wybierz moment</h2>
+              <p>Ustaw własny czas albo użyj bieżącego.</p>
+            </div>
+          </div>
+
+          <div class="time-fields">
+            <label>
+              <span>Data</span>
+              <input id="dateInput" name="date" type="date" required>
+            </label>
+            <label>
+              <span>Godzina</span>
+              <input id="timeInput" name="time" type="time" required>
+            </label>
+            <button id="nowButton" class="quiet-button" type="button">Teraz</button>
+          </div>
+
+          <div class="time-reading" aria-live="polite">
+            <div class="reading-label">LICZBY TEJ CHWILI</div>
+            <div class="number-chips">
+              <span class="number-chip"><small>GODZINA</small><strong id="hourDigits">--</strong></span>
+              <span class="number-chip"><small>MINUTY</small><strong id="minuteDigits">--</strong></span>
+              <span class="number-chip"><small>DATA</small><strong id="dateDigits">--</strong></span>
+            </div>
+          </div>
+
+          <label class="question-field" for="questionInput">
+            <span class="field-title">Czego dotyczy Twoja refleksja?</span>
+            <textarea id="questionInput" name="question" rows="3" maxlength="1500"
+              placeholder="Możesz wpisać pytanie lub zostawić to pole puste."></textarea>
+            <span class="field-hint">Nie wpisuj danych wrażliwych.</span>
+          </label>
+
+          <button id="submitButton" class="primary-button" type="submit">
+            <span>Przygotuj interpretację</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <p id="formError" class="error-message" role="alert" hidden></p>
+        </form>
+
+        <section class="result-panel" aria-labelledby="resultHeading">
+          <div class="section-heading">
+            <span class="step-number step-number-muted">02</span>
+            <div>
+              <h2 id="resultHeading">Twoja chwila</h2>
+              <p>Odpowiedź pojawi się tutaj.</p>
+            </div>
+          </div>
+          <div id="resultCard" class="result-card" aria-live="polite">
+            <div class="result-symbol" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <p id="resultText" class="result-placeholder">
+              Ustaw datę i godzinę, a potem poproś o interpretację.
+            </p>
+            <button id="copyButton" class="copy-button" type="button" hidden>
+              Kopiuj tekst
+            </button>
+          </div>
+          <p class="disclaimer">
+            Interpretacja ma charakter inspiracyjny i nie zastępuje profesjonalnej
+            porady ani samodzielnej oceny sytuacji.
+          </p>
+        </section>
+      </section>
+
+      <footer>
+        <span>Twoje pytanie nie jest zapisywane przez aplikację.</span>
+        <span id="apiNote">Połączenie z API jest szyfrowane.</span>
+      </footer>
+    </main>
+  </body>
+</html>

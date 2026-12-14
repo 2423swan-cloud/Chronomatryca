@@ -1,29 +1,38 @@
-# Chronomatryca API
+# Chronomatryca
 
-Minimal Express REST API.
+Chronomatryca to lekka aplikacja webowa z API Gemini. Wybierz moment, dodaj
+pytanie i wygeneruj krótką interpretację do refleksji. Aplikacja nie zapisuje
+pytania ani odpowiedzi po stronie serwera.
 
-## Run
+## Uruchomienie
 
-```sh
+```bash
 npm install
 cp .env.example .env
-# Set GEMINI_API_KEY in .env
+# Wpisz swój klucz Gemini do .env
 npm start
 ```
 
-The API listens on `http://localhost:3000` by default. Set `PORT` to use another port.
-The server loads `.env` at startup; `GEMINI_API_KEY` is available as an environment
-variable. Set `CHRONOMATRYCA_API_BASE_URL` to the base URL of the Chronomatryca API.
-Never commit the actual key. In production, set secrets and environment variables
-through the hosting platform's configuration.
+Aplikacja działa domyślnie pod `http://localhost:3000`. Możesz zmienić port
+zmienną `PORT`. Klucz Gemini jest używany wyłącznie przez serwer i nie trafia
+do przeglądarki. Nie commituj pliku `.env`; w produkcji skonfiguruj sekret
+`GEMINI_API_KEY` w środowisku hostingu. `GEMINI_MODEL` jest opcjonalny.
+Aplikację można zainstalować jako PWA z menu przeglądarki; działa też offline
+w zakresie interfejsu (generowanie wymaga połączenia z API).
+
+Bez skonfigurowanego klucza strona i API statusu nadal działają, ale generowanie
+interpretacji odpowie komunikatem o braku konfiguracji.
 
 ## Health check
 
-`GET /health`
+`GET /health` lub `GET /api/status`
 
 ```json
 {
-  "status": "ok",
+  "configured": true,
   "service": "chronomatryca-api"
 }
 ```
+
+Generowanie odbywa się przez `POST /api/generate` z JSON-em `{ "prompt": "..." }`.
+Publiczny endpoint ogranicza się do 10 zapytań na godzinę z jednego adresu IP.
