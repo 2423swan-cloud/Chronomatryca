@@ -4,6 +4,14 @@ const request = require("supertest");
 
 const app = require("../src/app");
 
+test("GET / returns an HTML landing page", async () => {
+  const response = await request(app).get("/");
+
+  assert.equal(response.status, 200);
+  assert.match(response.headers["content-type"], /^text\/html/);
+  assert.match(response.text, /Chronomatryca API/);
+});
+
 test("GET /health returns service health", async () => {
   const response = await request(app).get("/health");
 
